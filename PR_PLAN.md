@@ -1,8 +1,8 @@
 # Mathlib PR plan: McDiarmid / bounded differences and Efron-Stein
 
-Local prep only (nothing pushed, no network). Source: `BHHLean/Concentration.lean`,
+Local prep only (nothing pushed, no network). Source: `BHH/Concentration.lean`,
 `EfronSteinAux.lean`, `McDiarmidGeneral.lean` (repo untouched). Compiled against the repo's pinned
-Mathlib (v4.38.0-rc2, `.lake/packages/mathlib`, which is a symlink to the ThesisFormalization copy).
+Mathlib (v4.38.0-rc2, `.lake/packages/mathlib`, which is a symlink to the EnrightThesis copy).
 
 ## Files (Mathlib-shaped layout under `this repository/Mathlib/`)
 
@@ -64,7 +64,7 @@ the `Fin n` core is private and transferred through `piFinCard`.
 
 - Each file compiles with 0 errors and 0 warnings with `linter.mathlibStandardSet=true`,
   `maxSynthPendingDepth=3`; `#lint` passes (14 linters, 0 problems) on all four.
-- No `sorry`, `admit`, `native_decide`, `open Classical`, or BHHLean import.
+- No `sorry`, `admit`, `native_decide`, `open Classical`, or BHH import.
 - `#print axioms` for every public theorem: only `propext, Classical.choice, Quot.sound`.
 - All lines <= 100 characters; `module` + `public import` + `@[expose] public section` headers;
   no deprecated names (`Set.mem_setOf_eq` -> `Set.mem_ofPred_eq`).

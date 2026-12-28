@@ -1,9 +1,9 @@
 #!/bin/bash
 # Builds build/ : a symlink overlay of the Mathlib oleans of a Lean project that has Mathlib built
 # (needed because Lean cannot shadow Mathlib.* modules from a second search-path entry).
-# usage: ./setup.sh [path/to/project-with-built-mathlib]   (default: $MATHLIB_PROJECT or ../BHHLean)
+# usage: ./setup.sh [path/to/project-with-built-mathlib]   (default: $MATHLIB_PROJECT or ../BHH)
 P="$(cd "$(dirname "$0")" && pwd)"
-R="${1:-${MATHLIB_PROJECT:-$P/../BHHLean}}"
+R="${1:-${MATHLIB_PROJECT:-$P/../BHH}}"
 L="$R/.lake/packages/mathlib/.lake/build/lib/lean"
 [ -d "$L" ] || { echo "no built Mathlib at $L"; exit 1; }
 mkdir -p "$P/build"

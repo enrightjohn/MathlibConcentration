@@ -1,16 +1,16 @@
-# MathlibPRPrep: McDiarmid's inequality and Efron-Stein for Mathlib
+# BHHMathlibPrep: McDiarmid's inequality and Efron-Stein for Mathlib
 
 Status: **draft, not yet discussed with Mathlib maintainers.** No PR has been opened.
 
-Mathlib-style, Mathlib-only extraction (no dependency on BHHLean) of:
+Mathlib-style, Mathlib-only extraction (no dependency on BHH) of:
 
 * McDiarmid's inequality / bounded differences (sub-Gaussian MGF, tail bounds, `Var f ≤ ∑ c² / 4`)
 * the Efron-Stein inequality for product measures
 
 on an arbitrary `Fintype ι` with `Measure.pi`. The proofs are checked by Lean. The work originates
-in https://github.com/enwrong/BHHLean (private for now).
+in https://github.com/enrightjohn/BHH (private for now).
 
-**AI-assisted:** written by John Enright together with Claude (Anthropic). Treat it as
+**AI-assisted:** written by John Enright together with Claude. Treat it as
 needing the same scrutiny as any contribution and expect style changes.
 
 ## Files (path in this repo = intended Mathlib path)
@@ -35,7 +35,7 @@ Other: `PR_PLAN.md` (statements, verification, open questions), `references_addi
 
 ## Checking
 
-Needs a Lean project with Mathlib built (default `../BHHLean`; override with `MATHLIB_PROJECT`).
+Needs a Lean project with Mathlib built (default `../BHH`; override with `MATHLIB_PROJECT`).
 Mathlib version used: the one pinned there (Lean v4.38.0-rc2).
 
 ```
@@ -49,4 +49,4 @@ Mathlib version used: the one pinned there (Lean v4.38.0-rc2).
 ## License
 
 Apache 2.0 (same as Mathlib), see `LICENSE`. Copyright (c) 2026 John Enright; authors John Enright
-and Claude (Anthropic).
+and Claude.

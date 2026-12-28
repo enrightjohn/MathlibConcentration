@@ -1,8 +1,8 @@
 #!/bin/bash
 # usage: check.sh Mathlib/Path/File.lean ; compiles against Mathlib using the overlay in build/
-# (run ./setup.sh once first). Project providing Mathlib: $MATHLIB_PROJECT, default ../BHHLean.
+# (run ./setup.sh once first). Project providing Mathlib: $MATHLIB_PROJECT, default ../BHH.
 P="$(cd "$(dirname "$0")" && pwd)"
-R="${MATHLIB_PROJECT:-$P/../BHHLean}"
+R="${MATHLIB_PROJECT:-$P/../BHH}"
 f=$1
 o=$P/build/${f%.lean}.olean
 mkdir -p "$(dirname "$o")"
