@@ -13,7 +13,7 @@ Example: throw `n` balls into `n` bins and let `f` be the number of empty bins. 
 
 ![balls into bins](docs/mcdiarmid/empty_bins.gif)
 
-<img src="docs/mcdiarmid/tail_vs_bound.png" alt="simulated tails against the McDiarmid bound" width="440">
+<p align="center"><img src="docs/mcdiarmid/tail_vs_bound.png" alt="simulated tails against the McDiarmid bound" width="540"></p>
 
 More: [docs/mcdiarmid/](docs/mcdiarmid/README.md).
 
@@ -27,7 +27,7 @@ It needs only the average effect of each input, not a worst-case bound. For the 
 
 ![resampling the maximum](docs/efron_stein/resample_max.gif)
 
-<img src="docs/efron_stein/es_vs_mcdiarmid.png" alt="variance against both bounds" width="440">
+<p align="center"><img src="docs/efron_stein/es_vs_mcdiarmid.png" alt="variance against both bounds" width="540"></p>
 
 More: [docs/efron_stein/](docs/efron_stein/README.md).
 
