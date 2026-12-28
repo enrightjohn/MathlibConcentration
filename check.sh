@@ -1,6 +1,6 @@
 #!/bin/bash
 # usage: check.sh Mathlib/Path/File.lean ; compiles against Mathlib using the overlay in build/
-# (run ./setup.sh once first). Project providing Mathlib: $MATHLIB_PROJECT, default ../BHH.
+# (run ./setup.sh once first). Project providing Mathlib: $MATHLIB_PROJECT, default ../BHH, any Lean project with built Mathlib works.
 P="$(cd "$(dirname "$0")" && pwd)"
 R="${MATHLIB_PROJECT:-$P/../BHH}"
 f=$1

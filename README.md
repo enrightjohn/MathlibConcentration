@@ -1,4 +1,4 @@
-# BHHMathlibPrep: McDiarmid's inequality and Efron-Stein for Mathlib
+# MathlibConcentration: McDiarmid's inequality and Efron-Stein for Mathlib
 
 Status: **draft, not yet discussed with Mathlib maintainers.** No PR has been opened.
 
@@ -7,8 +7,12 @@ Mathlib-style, Mathlib-only extraction (no dependency on BHH) of:
 * McDiarmid's inequality / bounded differences (sub-Gaussian MGF, tail bounds, `Var f ≤ ∑ c² / 4`)
 * the Efron-Stein inequality for product measures
 
-on an arbitrary `Fintype ι` with `Measure.pi`. The proofs are checked by Lean. The work originates
-in https://github.com/enrightjohn/BHH (private for now).
+on an arbitrary `Fintype ι` with `Measure.pi`. The proofs are checked by Lean.
+
+This is a small, general-purpose subset (about 1,050 lines of probability and measure theory), not a
+port of any larger development. The results were first needed for a separate Lean formalization of
+the Beardwood-Halton-Hammersley theorem (https://github.com/enrightjohn/BHH, private for now),
+which stays outside Mathlib.
 
 **AI-assisted:** written by John Enright together with Claude. Treat it as
 needing the same scrutiny as any contribution and expect style changes.
