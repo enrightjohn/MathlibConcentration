@@ -23,6 +23,15 @@ the fact that the partial mean of an `L²` function is `L²`.
 * `ProbabilityTheory.variance_prod_eq_half_integral_sq_add`: the symmetrised form
   `Var F = ½ ∫∫∫ (F (a, y) - F (b, y))² + Var (partialMean μ F)`, used for the Efron-Stein
   inequality.
+
+## Relation to `condVar`
+
+`ProbabilityTheory.integral_condVar_add_variance_condExp` (in `Probability/CondVar.lean`) is the
+general law of total variance for a sub-σ-algebra.  Here we give the concrete product-measure
+version, in which the conditional variance is the explicit slice variance
+`y ↦ Var (F (·, y))` and the conditional expectation is `partialMean`.  This avoids conditional
+expectations and σ-algebras on `Ω × Y`, which is what the induction over coordinates in
+`McDiarmid.lean` and `EfronStein.lean` needs.
 -/
 
 @[expose] public section

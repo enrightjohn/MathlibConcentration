@@ -26,6 +26,8 @@ inequality for the partial mean over the first coordinate.
 * `ProbabilityTheory.efronStein_pi`: the Efron-Stein inequality.
 * `ProbabilityTheory.variance_pi_le_sum_integral_sq_sub_update`: the weaker form without the
   factor `½`.
+* `ProbabilityTheory.efronStein_of_iIndepFun`: the same for independent random variables `X i`
+  and an independent copy `X' i`.
 
 ## References
 
@@ -143,6 +145,30 @@ private theorem esTerm_zero (μ : Fin (n + 1) → Measure Ω) [∀ i, IsProbabil
   rw [← h1, integral_prod _ hint]
   simp only [Fin.update_cons_zero]
 
+/-- The `(j + 1)`-st Efron-Stein term, with the first coordinate peeled off, is integrable. -/
+private theorem integrable_esTerm_succ (μ : Fin (n + 1) → Measure Ω)
+    [∀ i, IsProbabilityMeasure (μ i)] {f : (Fin (n + 1) → Ω) → ℝ} (hL : MemLp f 2 (Measure.pi μ))
+    (j : Fin n) :
+    Integrable (fun r : Ω × ((Fin n → Ω) × Ω) =>
+        (f (Fin.cons r.1 r.2.1 : Fin (n + 1) → Ω)
+          - f (Fin.cons r.1 (update r.2.1 j r.2.2) : Fin (n + 1) → Ω)) ^ 2)
+      ((μ 0).prod ((Measure.pi fun k : Fin n => μ k.succ).prod (μ j.succ))) := by
+  have := (measurePreserving_finCons_prod_left μ (μ j.succ)).integrable_comp_of_integrable
+    (integrable_esTerm μ j.succ hL)
+  refine this.congr (Filter.Eventually.of_forall fun r => ?_)
+  simp [Fin.cons_update]
+
+/-- The `(j + 1)`-st Efron-Stein term, with the first coordinate peeled off, as an integral. -/
+private theorem esTerm_succ (μ : Fin (n + 1) → Measure Ω) [∀ i, IsProbabilityMeasure (μ i)]
+    {f : (Fin (n + 1) → Ω) → ℝ} (hf : Measurable f) (j : Fin n) :
+    esTerm μ j.succ f = ∫ r : Ω × ((Fin n → Ω) × Ω),
+      (f (Fin.cons r.1 r.2.1 : Fin (n + 1) → Ω)
+        - f (Fin.cons r.1 (update r.2.1 j r.2.2) : Fin (n + 1) → Ω)) ^ 2
+      ∂((μ 0).prod ((Measure.pi fun k : Fin n => μ k.succ).prod (μ j.succ))) := by
+  rw [esTerm, ← integral_comp_of_measurePreserving (measurePreserving_finCons_prod_left μ
+    (μ j.succ)) (measurable_sq_sub_update hf j.succ)]
+  simp [Fin.cons_update]
+
 /-- Conditioning on the first coordinate does not increase the Efron-Stein terms of the others
 (Jensen). -/
 private theorem esTerm_partialMean_le (μ : Fin (n + 1) → Measure Ω)
@@ -155,25 +181,8 @@ private theorem esTerm_partialMean_le (μ : Fin (n + 1) → Measure Ω)
   set F : Ω × (Fin n → Ω) → ℝ := fun q => f (Fin.cons q.1 q.2) with hFdef
   have hFm : Measurable F := hf.comp measurable_finCons_prod
   have hFL : MemLp F 2 ((μ 0).prod ν) := hL.comp_measurePreserving (measurePreserving_finCons_pi μ)
-  set H : Ω × ((Fin n → Ω) × Ω) → ℝ :=
-    fun r => (F (r.1, r.2.1) - F (r.1, update r.2.1 j r.2.2)) ^ 2 with hH
-  have hHeq : (fun r : Ω × ((Fin n → Ω) × Ω) =>
-      (f (Fin.cons r.1 r.2.1 : Fin (n + 1) → Ω) -
-        f (update (Fin.cons r.1 r.2.1 : Fin (n + 1) → Ω) j.succ r.2.2)) ^ 2) = H := by
-    funext r
-    simp only [hH, hFdef, Fin.cons_update]
-  have hmp := measurePreserving_finCons_prod_left μ (μ j.succ)
-  have hHint : Integrable H ((μ 0).prod (ν.prod (μ j.succ))) := by
-    have : Integrable (fun r : Ω × ((Fin n → Ω) × Ω) =>
-        (f (Fin.cons r.1 r.2.1 : Fin (n + 1) → Ω) -
-          f (update (Fin.cons r.1 r.2.1 : Fin (n + 1) → Ω) j.succ r.2.2)) ^ 2)
-        ((μ 0).prod (ν.prod (μ j.succ))) :=
-      hmp.integrable_comp_of_integrable (integrable_esTerm μ j.succ hL)
-    rwa [hHeq] at this
-  have hS : esTerm μ j.succ f = ∫ r, H r ∂((μ 0).prod (ν.prod (μ j.succ))) := by
-    rw [esTerm, ← integral_comp_of_measurePreserving hmp (measurable_sq_sub_update hf j.succ)]
-    exact congrArg _ hHeq
-  rw [hS, integral_prod_symm _ hHint]
+  have hHint := integrable_esTerm_succ μ hL j
+  rw [esTerm_succ μ hf j, integral_prod_symm _ hHint]
   refine integral_mono_ae (integrable_esTerm (fun k : Fin n => μ k.succ) j
     (memLp_two_partialMean hFm hFL)) hHint.integral_prod_right ?_
   filter_upwards [hHint.prod_left_ae] with r hr
@@ -254,5 +263,51 @@ theorem variance_pi_le_sum_integral_sq_sub_update {ι : Type*} [Fintype ι] [Dec
       ∫ p, (f p.1 - f (update p.1 i (p.2 i))) ^ 2 ∂((Measure.pi μ).prod (Measure.pi μ)) :=
     Finset.sum_nonneg fun i _ => integral_nonneg fun _ => sq_nonneg _
   linarith
+
+section RandomVariables
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω' : Type*} [MeasurableSpace Ω']
+  {P : Measure Ω'} [IsProbabilityMeasure P] {X X' : ι → Ω' → Ω}
+
+/-- **Efron-Stein inequality for independent random variables.** Let `X i` be independent and let
+`X' i` be an independent copy (same marginals, jointly independent of `X`).  Then
+`Var f (X) ≤ ½ ∑ i, 𝔼 [(f X - f X⁽ⁱ⁾) ^ 2]`, where `X⁽ⁱ⁾` is `X` with the `i`-th coordinate
+replaced by `X' i`. -/
+theorem efronStein_of_iIndepFun {f : (ι → Ω) → ℝ} (hX : ∀ i, Measurable (X i))
+    (hX' : ∀ i, Measurable (X' i)) (hind : iIndepFun X P) (hind' : iIndepFun X' P)
+    (hind₂ : IndepFun (fun ω i => X i ω) (fun ω i => X' i ω) P)
+    (hid : ∀ i, P.map (X' i) = P.map (X i)) (hf : Measurable f)
+    (hL : MemLp (fun ω => f (fun i => X i ω)) 2 P) :
+    variance (fun ω => f (fun i => X i ω)) P
+      ≤ (1 / 2) * ∑ i : ι, ∫ ω, (f (fun j => X j ω)
+          - f (update (fun j => X j ω) i (X' i ω))) ^ 2 ∂P := by
+  have hY : Measurable fun ω i => X i ω := Measurable.of_eval hX
+  have hY' : Measurable fun ω i => X' i ω := Measurable.of_eval hX'
+  have hmap : P.map (fun ω i => X i ω) = Measure.pi fun i => P.map (X i) :=
+    (iIndepFun_iff_map_fun_eq_pi_map fun i => (hX i).aemeasurable).1 hind
+  have hmap' : P.map (fun ω i => X' i ω) = Measure.pi fun i => P.map (X i) := by
+    rw [(iIndepFun_iff_map_fun_eq_pi_map fun i => (hX' i).aemeasurable).1 hind']
+    exact congrArg Measure.pi (funext hid)
+  have : ∀ i, IsProbabilityMeasure (P.map (X i)) := fun i =>
+    (Measure.isProbabilityMeasure_map_iff (hX i).aemeasurable).2 ‹_›
+  have hpair : P.map (fun ω => ((fun i => X i ω), (fun i => X' i ω)))
+      = (P.map (fun ω i => X i ω)).prod (P.map (fun ω i => X i ω)) := by
+    have := (indepFun_iff_map_prod_eq_prod_map_map hY.aemeasurable hY'.aemeasurable).1 hind₂
+    rwa [hmap'.trans hmap.symm] at this
+  have hL' : MemLp f 2 (Measure.pi fun i => P.map (X i)) := by
+    rw [← hmap]
+    exact (memLp_map_measure_iff hf.aestronglyMeasurable hY.aemeasurable).2 hL
+  have h := efronStein_pi (fun i => P.map (X i)) hf hL'
+  rw [← hmap, variance_map hf.aemeasurable hY.aemeasurable] at h
+  refine h.trans_eq ?_
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have hg : Measurable fun p : (ι → Ω) × (ι → Ω) =>
+      (f p.1 - f (update p.1 i (p.2 i))) ^ 2 :=
+    (measurable_sq_sub_update hf i).comp
+      (measurable_fst.prodMk ((measurable_pi_apply i).comp measurable_snd))
+  rw [← hpair, integral_map (by fun_prop) hg.aestronglyMeasurable]
+
+end RandomVariables
 
 end ProbabilityTheory

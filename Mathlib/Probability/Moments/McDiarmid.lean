@@ -30,6 +30,8 @@ it does not go through martingales.
   `ℙ (f - 𝔼 f ≥ t) ≤ exp (-2 t ^ 2 / ∑ i, c i ^ 2)`; the lower tail and the two-sided bound
   are `measureReal_integral_sub_ge_le` and `measureReal_abs_sub_integral_ge_le`.
 * `ProbabilityTheory.HasBoundedDifferences.variance_le`: `Var f ≤ (∑ i, c i ^ 2) / 4`.
+* The `_of_iIndepFun` variants of the above, for `f (X ·)` with `X : ι → Ω' → Ω` independent
+  random variables.
 
 ## References
 
@@ -315,7 +317,7 @@ theorem HasBoundedDifferences.hasSubgaussianMGF {f : (ι → Ω) → ℝ} {c : �
 
 section Tails
 
-variable {P : Measure (ι → Ω)} {X : (ι → Ω) → ℝ} {s : ℝ≥0}
+variable {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω'} {X : Ω' → ℝ} {s : ℝ≥0}
 
 private theorem neg_sq_div_eq (s : ℝ≥0) (t : ℝ) :
     -t ^ 2 / (2 * ((s / 4 : ℝ≥0) : ℝ)) = -2 * t ^ 2 / s := by
@@ -326,13 +328,11 @@ private theorem neg_sq_div_eq (s : ℝ≥0) (t : ℝ) :
     field_simp
     ring
 
-omit [Fintype ι] [DecidableEq ι] in
 private theorem measureReal_ge_le_of_hasSubgaussianMGF
     (h : HasSubgaussianMGF X (s / 4) P) {t : ℝ} (ht : 0 ≤ t) :
     P.real {x | t ≤ X x} ≤ exp (-2 * t ^ 2 / s) :=
   (neg_sq_div_eq s t ▸ h.measure_ge_le ht :)
 
-omit [Fintype ι] [DecidableEq ι] in
 private theorem measureReal_abs_ge_le_of_hasSubgaussianMGF [IsProbabilityMeasure P]
     (h : HasSubgaussianMGF X (s / 4) P) {t : ℝ} (ht : 0 ≤ t) :
     P.real {x | t ≤ |X x|} ≤ 2 * exp (-2 * t ^ 2 / s) := by
@@ -383,30 +383,47 @@ section Variance
 
 variable {n : ℕ}
 
+/-- With no coordinates the law is a Dirac mass and the variance vanishes. -/
+private theorem variance_pi_zero_le (μ : Fin 0 → Measure Ω) [∀ i, IsProbabilityMeasure (μ i)]
+    (f : (Fin 0 → Ω) → ℝ) (c : Fin 0 → ℝ≥0) (hf : Measurable f) (hc : HasBoundedDifferences f c) :
+    variance f (Measure.pi μ) ≤ ∑ i, (c i : ℝ) ^ 2 / 4 := by
+  obtain ⟨M, hM⟩ := hc.exists_abs_le
+  have hL : MemLp f 2 (Measure.pi μ) :=
+    memLp_of_bounded (a := -M) (b := M) (Filter.Eventually.of_forall fun x =>
+      abs_le.1 (hM x)) hf.aestronglyMeasurable 2
+  have hx : ∀ x, ∫ y, f y ∂(Measure.pi μ) = f x := fun x => by
+    have : f = fun _ => f x := funext fun y => by congr 1; exact Subsingleton.elim _ _
+    rw [this]
+    simp
+  have e2 : ∫ y, (f ^ 2) y ∂(Measure.pi μ) = f (fun i => i.elim0) ^ 2 := by
+    have : (f ^ 2) = fun _ => f (fun i => i.elim0) ^ 2 :=
+      funext fun y => by
+        simp [Pi.pow_apply, show y = (fun i => i.elim0) from Subsingleton.elim _ _]
+    rw [this]
+    simp
+  rw [variance_eq_sub hL, e2, hx (fun i => i.elim0)]
+  simp
+
+/-- Popoviciu on a slice: if `a ↦ F (a, y)` has oscillation at most `c`, its variance is at most
+`(c / 2) ^ 2`. -/
+private theorem variance_slice_le {Y : Type*} [MeasurableSpace Y] (μ₀ : Measure Ω)
+    [IsProbabilityMeasure μ₀] {F : Ω × Y → ℝ} (hF : Measurable F) {c : ℝ≥0}
+    (hosc : ∀ y a b, |F (a, y) - F (b, y)| ≤ c) (y : Y) :
+    variance (fun a => F (a, y)) μ₀ ≤ ((c : ℝ) / 2) ^ 2 := by
+  have : Nonempty Ω := nonempty_of_isProbabilityMeasure μ₀
+  obtain ⟨m, hm⟩ := exists_forall_mem_Icc_of_abs_sub_le (c₀ := (c : ℝ))
+    (h := fun a => F (a, y)) fun a b => hosc y a b
+  simpa using variance_le_sq_of_bounded (μ := μ₀) (X := fun a => F (a, y)) (a := m)
+    (b := m + c) (Filter.Eventually.of_forall hm)
+    (hF.comp measurable_prodMk_right).aemeasurable
+
 private theorem variance_pi_fin_le :
     ∀ (n : ℕ) (μ : Fin n → Measure Ω) [∀ i, IsProbabilityMeasure (μ i)]
       (f : (Fin n → Ω) → ℝ) (c : Fin n → ℝ≥0), Measurable f → HasBoundedDifferences f c →
       variance f (Measure.pi μ) ≤ ∑ i, (c i : ℝ) ^ 2 / 4 := by
   intro n
   induction n with
-  | zero =>
-    intro μ _ f c hf hc
-    obtain ⟨M, hM⟩ := hc.exists_abs_le
-    have hL : MemLp f 2 (Measure.pi μ) :=
-      memLp_of_bounded (a := -M) (b := M) (Filter.Eventually.of_forall fun x =>
-        abs_le.1 (hM x)) hf.aestronglyMeasurable 2
-    have hx : ∀ x, ∫ y, f y ∂(Measure.pi μ) = f x := fun x => by
-      have : f = fun _ => f x := funext fun y => by congr 1; exact Subsingleton.elim _ _
-      rw [this]
-      simp
-    have e2 : ∫ y, (f ^ 2) y ∂(Measure.pi μ) = f (fun i => i.elim0) ^ 2 := by
-      have : (f ^ 2) = fun _ => f (fun i => i.elim0) ^ 2 :=
-        funext fun y => by
-          simp [Pi.pow_apply, show y = (fun i => i.elim0) from Subsingleton.elim _ _]
-      rw [this]
-      simp
-    rw [variance_eq_sub hL, e2, hx (fun i => i.elim0)]
-    simp
+  | zero => exact fun μ _ f c hf hc => variance_pi_zero_le μ f c hf hc
   | succ n ih =>
     intro μ _ f c hf hc
     set F : Ω × (Fin n → Ω) → ℝ := fun q => f (Fin.cons q.1 q.2) with hFdef
@@ -420,14 +437,8 @@ private theorem variance_pi_fin_le :
       ((measurePreserving_finCons_pi μ).variance_fun_comp hf.aemeasurable).symm
     have hIH := ih (fun j => μ j.succ) (partialMean (μ 0) F) (fun j => c j.succ)
       (measurable_partialMean hF) (hc.partialMean_finCons (μ 0) hf)
-    have hslice : ∀ y, variance (fun a => F (a, y)) (μ 0) ≤ (c 0 / 2) ^ 2 := fun y => by
-      have : Nonempty Ω := nonempty_of_isProbabilityMeasure (μ 0)
-      obtain ⟨m, hm⟩ := exists_forall_mem_Icc_of_abs_sub_le (c₀ := (c 0 : ℝ))
-        (h := fun a => F (a, y))
-        fun a b => by simpa [hFdef, Fin.update_cons_zero] using hc 0 (Fin.cons a y) b
-      simpa using variance_le_sq_of_bounded (μ := μ 0) (X := fun a => F (a, y)) (a := m)
-        (b := m + c 0) (Filter.Eventually.of_forall hm)
-        (hF.comp measurable_prodMk_right).aemeasurable
+    have hslice := variance_slice_le (μ 0) hF (c := c 0) fun y a b => by
+      simpa [hFdef, Fin.update_cons_zero] using hc 0 (Fin.cons a y) b
     have hInt : ∫ y, variance (fun a => F (a, y)) (μ 0) ∂(Measure.pi fun j : Fin n => μ j.succ)
         ≤ (c 0 / 2) ^ 2 :=
       (integral_mono_of_nonneg (Filter.Eventually.of_forall fun y => variance_nonneg _ _)
@@ -456,6 +467,64 @@ theorem HasBoundedDifferences.variance_le {f : (ι → Ω) → ℝ} {c : ι → 
       = variance f (Measure.pi μ) := hmp.variance_fun_comp hf.aemeasurable
   rw [hsum, hv] at key
   simpa [Finset.sum_div] using key
+
+section RandomVariables
+
+variable {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω'} [IsProbabilityMeasure P]
+  {X : ι → Ω' → Ω}
+
+/-- **McDiarmid's inequality for independent random variables**: if `X i` are independent random
+variables and `f` has `c`-bounded differences, then `f (X ·) - 𝔼 f (X ·)` is sub-Gaussian with
+variance proxy `(∑ i, c i ^ 2) / 4`. -/
+theorem HasBoundedDifferences.hasSubgaussianMGF_of_iIndepFun {f : (ι → Ω) → ℝ} {c : ι → ℝ≥0}
+    (hc : HasBoundedDifferences f c) (hX : ∀ i, Measurable (X i)) (hind : iIndepFun X P)
+    (hf : Measurable f) :
+    HasSubgaussianMGF (fun ω => f (fun i => X i ω) - ∫ ω', f (fun i => X i ω') ∂P)
+      ((∑ i, c i ^ 2) / 4) P := by
+  have hY : Measurable fun ω i => X i ω := Measurable.of_eval hX
+  have hmap : P.map (fun ω i => X i ω) = Measure.pi fun i => P.map (X i) :=
+    (iIndepFun_iff_map_fun_eq_pi_map fun i => (hX i).aemeasurable).1 hind
+  have : ∀ i, IsProbabilityMeasure (P.map (X i)) := fun i =>
+    (Measure.isProbabilityMeasure_map_iff (hX i).aemeasurable).2 ‹_›
+  have h := hc.hasSubgaussianMGF (fun i => P.map (X i)) hf
+  rw [← hmap] at h
+  have hint : ∫ ω', f (fun i => X i ω') ∂P = ∫ y, f y ∂(P.map fun ω i => X i ω) :=
+    (integral_map hY.aemeasurable hf.aestronglyMeasurable).symm
+  simpa [hint, Function.comp_def] using h.of_map hY.aemeasurable
+
+/-- McDiarmid's inequality (upper tail) for independent random variables. -/
+theorem HasBoundedDifferences.measureReal_sub_integral_ge_le_of_iIndepFun
+    {f : (ι → Ω) → ℝ} {c : ι → ℝ≥0} (hc : HasBoundedDifferences f c)
+    (hX : ∀ i, Measurable (X i)) (hind : iIndepFun X P) (hf : Measurable f) {t : ℝ} (ht : 0 ≤ t) :
+    P.real {ω | t ≤ f (fun i => X i ω) - ∫ ω', f (fun i => X i ω') ∂P}
+      ≤ exp (-2 * t ^ 2 / ∑ i, (c i : ℝ) ^ 2) := by
+  simpa using measureReal_ge_le_of_hasSubgaussianMGF
+    (hc.hasSubgaussianMGF_of_iIndepFun (P := P) (X := X) hX hind hf) ht
+
+/-- McDiarmid's inequality (two-sided) for independent random variables. -/
+theorem HasBoundedDifferences.measureReal_abs_sub_integral_ge_le_of_iIndepFun
+    {f : (ι → Ω) → ℝ} {c : ι → ℝ≥0} (hc : HasBoundedDifferences f c)
+    (hX : ∀ i, Measurable (X i)) (hind : iIndepFun X P) (hf : Measurable f) {t : ℝ} (ht : 0 ≤ t) :
+    P.real {ω | t ≤ |f (fun i => X i ω) - ∫ ω', f (fun i => X i ω') ∂P|}
+      ≤ 2 * exp (-2 * t ^ 2 / ∑ i, (c i : ℝ) ^ 2) := by
+  simpa using measureReal_abs_ge_le_of_hasSubgaussianMGF
+    (hc.hasSubgaussianMGF_of_iIndepFun (P := P) (X := X) hX hind hf) ht
+
+/-- Variance bound under bounded differences for independent random variables. -/
+theorem HasBoundedDifferences.variance_le_of_iIndepFun {f : (ι → Ω) → ℝ} {c : ι → ℝ≥0}
+    (hc : HasBoundedDifferences f c) (hX : ∀ i, Measurable (X i)) (hind : iIndepFun X P)
+    (hf : Measurable f) :
+    variance (fun ω => f (fun i => X i ω)) P ≤ (∑ i, (c i : ℝ) ^ 2) / 4 := by
+  have hY : Measurable fun ω i => X i ω := Measurable.of_eval hX
+  have hmap : P.map (fun ω i => X i ω) = Measure.pi fun i => P.map (X i) :=
+    (iIndepFun_iff_map_fun_eq_pi_map fun i => (hX i).aemeasurable).1 hind
+  have : ∀ i, IsProbabilityMeasure (P.map (X i)) := fun i =>
+    (Measure.isProbabilityMeasure_map_iff (hX i).aemeasurable).2 ‹_›
+  have h := hc.variance_le (fun i => P.map (X i)) hf
+  rw [← hmap, variance_map hf.aemeasurable hY.aemeasurable] at h
+  simpa [Function.comp_def] using h
+
+end RandomVariables
 
 end Fintype
 

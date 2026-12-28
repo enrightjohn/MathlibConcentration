@@ -121,28 +121,33 @@ These are general measure theory and could be sent first, independently of the p
    3b/3c are small once 3a is in.
 4. PR 4 `EfronStein` (parallel with 3).
 
-## Remaining style / content work (not done)
+## Status against current Mathlib master (2026-12-28, commit b7808c3)
 
-1. Authors line is `TODO`; Copyright holder `Authors` is a placeholder.
-2. Add `references_additions.bib` entries to `docs/references.bib` in alphabetical position (keys
-   `boucheron2013`, `efron1981`, `mcdiarmid1989`). The `{cite "..."}[...]` docstrings are not checked
-   at compile time here; verify with Mathlib's doc build.
-3. `Mathlib.lean` import list must gain the four modules (run `lake exe mk_all`); `.lean` style
-   `scripts/lint-style` and `lake exe shake` not run (not available offline in this setup).
-4. Theorem names are provisional: `HasBoundedDifferences.measureReal_sub_integral_ge_le` etc. are long;
-   expect bikeshedding (alternatives: `mcdiarmid_*`). `partialMean` may clash with future naming;
-   `esTerm` is private. `efronStein_pi` follows the `measurePreserving_*_pi` convention.
-5. Hypotheses: `c : ι → ℝ≥0` (so no `0 ≤ c i` side conditions) and `Measurable f` are required;
-   a reviewer may ask for `AEMeasurable` or a version with `MemLp` instead of bounded `f`.
-6. Efron-Stein is stated with an explicit independent copy and `update`; a nicer API might phrase it
-   for a random vector `X : Ω' → ι → Ω` with `iIndepFun` (no `Measure.pi`). Mathlib reviewers prefer
-   `iIndepFun` statements for probabilistic results; a bridge `iIndepFun ↔ map = Measure.pi`
-   exists (`iIndepFun_iff_map_fun_eq_pi_map`) and would give a corollary for random variables.
-7. Sharper Efron-Stein (`Var f ≤ ½ ∑ ...` is already sharp); the version with
-   `∑ E[(f - f_i')^2_+]` and the Efron-Stein `inf` form are not done.
-8. Optional: Azuma/martingale-based proof of McDiarmid as an alternative (requested possibility,
-   not needed).
-9. Add a short test/example file or `example`s (Mathlib `MathlibTest/`) if reviewers want API checks.
-10. Run full Mathlib build with the new modules imported from `Mathlib.lean` and `lake exe shake`;
-    only dependencies on the repo's Mathlib snapshot were checked here, and a PR must be rebased on
-    current `master` (names such as `Set.mem_ofPred_eq` and `module` syntax follow this snapshot).
+Done in `~/github/_mathlib_master/mathlib4` (fresh clone, `lake exe cache get`, files copied in):
+- The four modules build with 0 errors and 0 warnings; the toolchain is the same (v4.38.0-rc2), so
+  the rebase needed no code changes.
+- `lake exe mk_all` run (`Mathlib.lean` gains the four imports); `lake exe lint-style` clean; `#lint`
+  clean (14 linters); axioms `propext, Classical.choice, Quot.sound` only.
+- `references_additions.bib` entries inserted alphabetically into `docs/references.bib`; the
+  `{cite}` warnings are gone. `scripts/lint-bib.sh` needs `bibtool` (not installed, not run).
+- `lake shake` is not usable in this snapshot (CI has it commented out: "the old shake is no longer
+  functional with the module system"); its output proposes removing `public import` from existing
+  Mathlib files too, so it was ignored.
+- Authors line is `John Enright, Claude` in all four headers (no TODO left).
+- Reviewer-feedback items addressed:
+  1. `iIndepFun` statements: `HasBoundedDifferences.hasSubgaussianMGF_of_iIndepFun`,
+     `.measureReal_sub_integral_ge_le_of_iIndepFun`, `.measureReal_abs_sub_integral_ge_le_of_iIndepFun`,
+     `.variance_le_of_iIndepFun`, and `efronStein_of_iIndepFun` (independent copy `X'`).
+  2. Long proofs split: `variance_pi_fin_le` (now `variance_pi_zero_le` and `variance_slice_le`
+     helpers) and `esTerm_partialMean_le` (now `integrable_esTerm_succ` and `esTerm_succ`).
+  3. Overlap with `integral_condVar_add_variance_condExp`: explained in the `VarianceProd` module
+     docstring (concrete slice variance, no σ-algebras on the product).
+  4. Naming: left as is; names follow `HasSubgaussianMGF`/`measureReal_*` conventions. Expect
+     bikeshedding once maintainers weigh in.
+
+## Remaining
+
+1. Copyright holder is `John Enright`; confirm this is what you want in the headers.
+2. Rebase again just before opening PRs (master moves daily).
+3. Optional: `MathlibTest/` examples; Azuma-based proof; sharper Efron-Stein variants.
+4. Helper-lemma placement (see list above) and PR split are for the maintainers to steer.
