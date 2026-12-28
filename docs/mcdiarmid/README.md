@@ -16,7 +16,7 @@ Throw `n` balls at random into `n` bins, and let `f` be the number of empty bins
 
 The simulated tails lie under the bound for every `n`, and they line up on one curve when `t` is measured in units of `√n`:
 
-![tail vs bound](tail_vs_bound.png)
+<img src="tail_vs_bound.png" alt="tail vs bound" width="440">
 
 The bound is loose by a constant: the true variance is about `0.10 n`, and the bound corresponds to `0.25 n`.
 

@@ -16,7 +16,7 @@ Let `f` be the largest of `n` independent uniform numbers on `[0, 1]`. One input
 
 Each frame resamples one input of the same sample. The maximum moves in only a small fraction of frames, and then usually by a small amount. Over many `n`:
 
-![variance, Efron–Stein bound, McDiarmid bound](es_vs_mcdiarmid.png)
+<img src="es_vs_mcdiarmid.png" alt="variance, Efron–Stein bound, McDiarmid bound" width="440">
 
 The simulated Efron–Stein bound stays within a small factor of the true variance, which shrinks like `1/n²`. The McDiarmid bound grows like `n`.
 
