@@ -31,23 +31,26 @@ How the proof goes: peel off one coordinate at a time. With the others fixed, `f
 
 ## Who, when, how
 
-*From memory; verify before quoting.* The lineage:
+Sources: Wikipedia articles on Azuma's, Hoeffding's and McDiarmid's inequalities, the Doob martingale, and Talagrand's concentration inequality (fetched 2026-12-28), which cite the papers below.
 
-* **Hoeffding 1963**: tails for sums of independent bounded variables. The `exp(−2t²/Σcᵢ²)` shape comes from here.
-* **Azuma 1967**: the same bound for martingales with bounded increments. A function of independent inputs can be revealed one input at a time, making a martingale (a **Doob martingale**), so this applies to non-sums.
-* **Shamir–Spencer 1987, Bollobás 1988**: used exactly this martingale trick to show the chromatic number of a random graph is concentrated within about `√n` of its mean. This is the combinatorial motivation.
-* **Colin McDiarmid, 1989**, *On the method of bounded differences* (Surveys in Combinatorics, LMS Lecture Notes 141): packaged the trick into one clean, easily checked hypothesis (`cᵢ`), with applications across graph colouring, TSP, and random structures. He is an Oxford combinatorialist and probabilist. The name stuck because the statement is usable without knowing any martingale theory.
-* **Efron–Stein 1981** is the variance-only cousin (also in PR 4). **Talagrand 1995** gave sharper, "convex-distance" concentration.
+* **Hoeffding 1963**, "Probability inequalities for sums of bounded random variables", *J. Amer. Statist. Assoc.* 58: tails for sums of independent bounded variables. The `exp(−2t²/Σcᵢ²)` shape comes from here.
+* **Doob 1940** introduced the martingale used to reveal a function of independent inputs one input at a time (the **Doob martingale**), "Regularity properties of certain families of chance variables", *Trans. AMS* 47.
+* **Azuma 1967**, "Weighted sums of certain dependent random variables", *Tôhoku Math. J.* 19: the same style of bound for martingales with bounded increments. Applied to the Doob martingale it gives McDiarmid's inequality.
+* **McDiarmid 1989**, "On the method of bounded differences", in *Surveys in Combinatorics 1989*, pp. 148–188: the inequality is named for this survey. It packages the argument into one easily checked hypothesis (`cᵢ`).
+* **Talagrand 1995**, "Concentration of measure and isoperimetric inequalities in product spaces", *Publ. Math. IHÉS* 81: a different, isoperimetric approach to concentration on product spaces.
+* A proof that avoids martingales also exists (Wikipedia credits Ying 2004). So the induction used here follows a known style, not a new one.
+
+The Efron–Stein inequality (PR 4) bounds the variance of a function of independent inputs by the sum of per-input resampling effects.
+
+Not verified, so omitted: the random-graph chromatic-number history, dates and attributions for Efron–Stein, and biographical details of McDiarmid.
 
 ## Why Mathlib lacks it
 
-Findings from Mathlib master (checked today) plus judgement:
+Checked on Mathlib master (2026-12-28): `Probability/Moments/SubGaussian.lean` has Hoeffding's lemma, Hoeffding's inequality for sums, and Azuma–Hoeffding for sub-Gaussian martingale differences. There is no `McDiarmid`, `BoundedDifferences` or `EfronStein`.
 
-* Mathlib has Hoeffding's lemma, Hoeffding's inequality for sums, and Azuma–Hoeffding for sub-Gaussian martingale differences (`Probability/Moments/SubGaussian.lean`). It has no `McDiarmid`, `BoundedDifferences`, or `EfronStein`. The sub-Gaussian file is recent, so the foundation McDiarmid sits on only just arrived.
-* The standard proof needs the Doob martingale of `f` on a product space, which means conditional expectation with respect to coordinate sigma-algebras of `Measure.pi`. That plumbing is the painful part and nobody had built it. The route above avoids it using `Fin.cons` product decompositions, and that avoidance is what made a short proof possible.
-* Mathlib's probability library is young and grows by whatever contributors need. McDiarmid is a downstream, application-driven result, so it comes after the foundations.
+I don't know why. A plausible reason is that the textbook proof needs the Doob martingale on a product space, i.e. conditional expectation on coordinate σ-algebras of `Measure.pi`, and the sub-Gaussian foundations are recent. The proof here avoids that by induction with `Fin.cons`. This is speculation, not something I checked with the maintainers.
 
-Not independently confirmed: whether someone has an open PR or Zulip thread. Search the Lean Zulip and open Mathlib PRs for "McDiarmid" / "bounded differences" before submitting.
+Not confirmed: whether someone has an open PR or Zulip thread. Search the Lean Zulip and open Mathlib PRs for "McDiarmid" / "bounded differences" before submitting.
 
 ## Where docs like this should live
 
