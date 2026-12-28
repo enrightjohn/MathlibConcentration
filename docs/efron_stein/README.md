@@ -2,19 +2,33 @@
 
 ## The idea
 
-Let `f` depend on independent random inputs `X₁ … Xₙ`. Resample one input, say `Xᵢ`, from its own distribution and call the result `f⁽ⁱ⁾`. The Efron–Stein inequality says the variance of `f` is at most the sum of how much each single resampling moves it:
+Let `f` depend on independent random inputs `X₁ … Xₙ`. Fix a point, hold every input except `Xᵢ` where it is, and let `Xᵢ` range over its distribution. The variance of `f` along that line measures how much input `i` alone makes `f` wobble. The Efron–Stein inequality says the total variance of `f` is at most the sum of these wobbles, averaged over where the other inputs sit:
 
     Var f  ≤  ½ · Σᵢ E[ (f − f⁽ⁱ⁾)² ]
 
-McDiarmid's inequality needs a worst-case bound `cᵢ` on how far one input can move `f`. Efron–Stein only needs the average squared move, so it also works when one input could in principle change `f` a lot but usually doesn't.
+Here `f⁽ⁱ⁾` is `f` with input `i` redrawn from its own distribution and the others kept. For a plain sum of independent inputs the two sides are equal (variance of a sum is the sum of the variances). In general the right side can only be larger, because the effect of several inputs acting together is counted once for each of them.
 
-## Example: the maximum of `n` uniform numbers
+Example: two inputs and `f = input 1 × input 2`. The orange line wiggles input 1 alone, the green line input 2 alone. The stacked bar is the running average of the two wiggles, and the blue bar is the true variance of `f`.
 
-Let `f` be the largest of `n` independent uniform numbers on `[0, 1]`. One input can move `f` by almost 1 (replace the maximum by a tiny number), so McDiarmid only gives `Var f ≤ n/4`. But a random resampling rarely touches the maximum at all:
+<p align="center"><img src="es_wiggle.gif" alt="wiggling one input at a time" width="760"></p>
+
+## The same thing as a recipe
+
+1. Take a sample `X`.
+2. Redraw input `i` only, to get a second sample.
+3. Record how far `f` moved. Repeat for every input, average the squares, add up, take half.
+
+<p align="center"><img src="es_recipe.png" alt="the Efron–Stein recipe" width="640"></p>
+
+The bottom panels use five inputs. For `f` = sum of the inputs the pieces add up to exactly the variance. For `f` = largest input they add up to somewhat more.
+
+## Where it beats McDiarmid: the maximum of `n` uniform numbers
+
+McDiarmid needs a worst-case bound `cᵢ` on how far one input can move `f`. For the maximum of `n` uniform numbers on `[0, 1]`, one input can move `f` by almost 1, so McDiarmid only gives `Var f ≤ n/4`. But a random redraw rarely touches the maximum at all:
 
 ![resampling the max](resample_max.gif)
 
-Each frame resamples one input of the same sample. The maximum moves in only a small fraction of frames, and then usually by a small amount. Over many `n`:
+Each frame redraws one input of the same sample. The maximum moves in only a small fraction of frames, and then usually by a small amount. Over many `n`:
 
 <p align="center"><img src="es_vs_mcdiarmid.png" alt="variance, Efron–Stein bound, McDiarmid bound" width="540"></p>
 

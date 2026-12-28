@@ -19,17 +19,15 @@ More: [docs/mcdiarmid/](docs/mcdiarmid/README.md).
 
 ## Efron–Stein in one picture
 
-The variance of `f` is at most half the sum, over inputs, of the mean squared change when that one input is resampled:
+Hold every input but one fixed, and wiggle that one input over its range. The variance of `f` is at most the sum, over the inputs, of how much `f` wiggles this way, averaged over where the other inputs sit:
 
-    Var f  ≤  ½ · Σᵢ E[ (f − f⁽ⁱ⁾)² ]
+    Var f  ≤  ½ · Σᵢ E[ (f − f⁽ⁱ⁾)² ]        (f⁽ⁱ⁾ is f with input i redrawn)
 
-It needs only the average effect of each input, not a worst-case bound. For the maximum of `n` uniform numbers, one input can move `f` by almost 1, but resampling rarely changes the maximum, so the Efron–Stein bound is close to the true variance while the McDiarmid bound is far off.
+Example with two inputs and `f = input 1 × input 2`. Each dot is a random point; the orange line wiggles input 1 alone, the green line wiggles input 2 alone. The stacked bar is the running average of the two wiggles, and the blue bar is the true variance of `f`.
 
-![resampling the maximum](docs/efron_stein/resample_max.gif)
+<p align="center"><img src="docs/efron_stein/es_wiggle.gif" alt="wiggling one input at a time" width="760"></p>
 
-<p align="center"><img src="docs/efron_stein/es_vs_mcdiarmid.png" alt="variance against both bounds" width="540"></p>
-
-More: [docs/efron_stein/](docs/efron_stein/README.md).
+For a plain sum of independent inputs the two sides are equal. In general the bound can only be larger, because the inputs' combined effects are counted once per input. McDiarmid's inequality needs a worst-case bound on each input's effect; Efron–Stein only needs this average, so it can be much sharper (see [docs/efron_stein/](docs/efron_stein/README.md)).
 
 ## About this repository
 
