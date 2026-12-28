@@ -1,6 +1,6 @@
 # MathlibConcentration: McDiarmid's inequality and Efron-Stein for Mathlib
 
-Status: **draft, not yet discussed with Mathlib maintainers.** No PR has been opened.
+Status: **draft.** No PR has been opened.
 
 Mathlib-style, Mathlib-only extraction (no dependency on BHH) of:
 
@@ -27,8 +27,7 @@ needing the same scrutiny as any contribution and expect style changes.
 | `Mathlib/Probability/Moments/EfronStein.lean` | `efronStein_pi` | the first two |
 
 Other: `PR_PLAN.md` (statements, verification, open questions), `references_additions.bib`
-(entries for `docs/references.bib` in Mathlib), `test/Check.lean` (axiom check and `#lint`),
-`docs/ZULIP_DRAFT.md` (draft discussion post).
+(entries for `docs/references.bib` in Mathlib), `test/Check.lean` (axiom check and `#lint`).
 
 ## Proposed PR split (see `PR_PLAN.md`)
 
