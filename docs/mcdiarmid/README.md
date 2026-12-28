@@ -52,8 +52,4 @@ I don't know why. A plausible reason is that the textbook proof needs the Doob m
 
 Not confirmed: whether someone has an open PR or Zulip thread. Search the Lean Zulip and open Mathlib PRs for "McDiarmid" / "bounded differences" before submitting.
 
-## Where docs like this should live
-
-Recommendation: keep them next to the library under `docs/<topic>/` (this folder). Markdown with relative images renders on GitHub; the GIF animates there. Mathlib itself accepts only Lean module docstrings, so the PR carries a short docstring and this folder carries the pictures and the story. If you later want a browsable site, the same folder can feed mdBook or a GitHub Pages build without moving anything.
-
 `python3 -I make_figures.py` regenerates both figures.
