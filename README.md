@@ -48,5 +48,4 @@ Mathlib version used: the one pinned there (Lean v4.38.0-rc2).
 
 ## License
 
-Apache 2.0 (same as Mathlib), see `LICENSE`. Copyright (c) 2026 John Enright; authors John Enright
-and Claude.
+Apache 2.0 (same as Mathlib), see `LICENSE`. Copyright (c) 2026 John Enright; author John Enright.

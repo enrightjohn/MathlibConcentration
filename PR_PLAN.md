@@ -133,7 +133,7 @@ Done in `~/github/_mathlib_master/mathlib4` (fresh clone, `lake exe cache get`, 
 - `lake shake` is not usable in this snapshot (CI has it commented out: "the old shake is no longer
   functional with the module system"); its output proposes removing `public import` from existing
   Mathlib files too, so it was ignored.
-- Authors line is `John Enright, Claude` in all four headers (no TODO left).
+- Authors line is `John Enright` in all four headers (no TODO left).
 - Reviewer-feedback items addressed:
   1. `iIndepFun` statements: `HasBoundedDifferences.hasSubgaussianMGF_of_iIndepFun`,
      `.measureReal_sub_integral_ge_le_of_iIndepFun`, `.measureReal_abs_sub_integral_ge_le_of_iIndepFun`,
