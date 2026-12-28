@@ -1,0 +1,9 @@
+name = "MathlibConcentration"
+version = "0.1.0"
+# No Lean library target: the files under Mathlib/ are checked against a built Mathlib with
+# check.sh (see README). This project only pins the Mathlib version to build against.
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.38.0-rc2"

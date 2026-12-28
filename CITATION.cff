@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "MathlibConcentration: McDiarmid's inequality and Efron-Stein for Mathlib"
+type: software
+authors:
+  - family-names: Enright
+    given-names: John
+license: Apache-2.0
+repository-code: "https://github.com/enrightjohn/MathlibConcentration"

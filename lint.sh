@@ -2,7 +2,7 @@
 # Runs the Mathlib standard-set linters and #lint on a generated copy of each file (no olean written).
 # Run check.sh on the files (in dependency order) first. Same environment as check.sh.
 P="$(cd "$(dirname "$0")" && pwd)"
-R="${MATHLIB_PROJECT:-$P/../BHH}"
+R="${MATHLIB_PROJECT:-$P}"
 cd "$R" || exit 1; LP=$(lake env printenv LEAN_PATH); LEAN=$(lake env which lean)
 for f in Mathlib/MeasureTheory/Constructions/PiFinCons Mathlib/Probability/Moments/VarianceProd Mathlib/Probability/Moments/McDiarmid Mathlib/Probability/Moments/EfronStein; do
   echo "=== $f"

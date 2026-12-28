@@ -1,10 +1,9 @@
 # Mathlib PR plan: McDiarmid / bounded differences and Efron-Stein
 
-Local prep only (nothing pushed, no network). Source: `BHH/Concentration.lean`,
-`EfronSteinAux.lean`, `McDiarmidGeneral.lean` (repo untouched). Compiled against the repo's pinned
-Mathlib (v4.38.0-rc2, `.lake/packages/mathlib`, which is a symlink to the EnrightThesis copy).
+Draft; no PR has been opened. Extracted from [BHH](https://github.com/enrightjohn/BHH)
+(`BHH/Concentration.lean`, `EfronSteinAux.lean`, `McDiarmidGeneral.lean`). Compiled against Mathlib v4.38.0-rc2 (pinned in `lakefile.toml`).
 
-## Files (Mathlib-shaped layout under `this repository/Mathlib/`)
+## Files (Mathlib-shaped layout under `Mathlib/`)
 
 | PR | File (suggested Mathlib path) | Lines | Depends on |
 |----|-------------------------------|-------|-----------|
