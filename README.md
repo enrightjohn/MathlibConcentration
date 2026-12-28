@@ -1,6 +1,6 @@
 # MathlibConcentration: McDiarmid's inequality and Efron-Stein for Mathlib
 
-Status: **draft.** No PR has been opened.
+Status: draft. No PR has been opened.
 
 New to McDiarmid's inequality? Start with the plain-English explainer with figures and an animation: [docs/mcdiarmid/](docs/mcdiarmid/README.md).
 
@@ -11,12 +11,11 @@ Mathlib-style, Mathlib-only extraction (the Lean files import nothing but Mathli
 
 on an arbitrary `Fintype ι` with `Measure.pi`. The proofs are checked by Lean.
 
-This is a small, general-purpose subset (about 1,050 lines of probability and measure theory), not a
-port of any larger development. The results were first needed for a separate Lean formalization of
+This is a small, general-purpose subset: about 1,050 lines of probability and measure theory. The results were first needed for a separate Lean formalization of
 the Beardwood-Halton-Hammersley theorem (https://github.com/enrightjohn/BHH),
 which stays outside Mathlib.
 
-**AI-assisted:** written by John Enright together with Claude.
+AI-assisted: written by John Enright together with Claude.
 
 ## Files (path in this repo = intended Mathlib path)
 
