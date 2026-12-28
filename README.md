@@ -1,8 +1,37 @@
 # MathlibConcentration: McDiarmid's inequality and Efron-Stein for Mathlib
 
+Lean 4 proofs of McDiarmid's bounded-differences inequality and the Efron-Stein inequality for product measures, written as candidate Mathlib contributions.
 Status: draft. No PR has been opened.
 
-New to McDiarmid's inequality? Start with the plain-English explainer with figures and an animation: [docs/mcdiarmid/](docs/mcdiarmid/README.md).
+## McDiarmid's inequality in one picture
+
+If a quantity `f` depends on many independent inputs, and changing any single input moves `f` by at most `cᵢ`, then `f` stays close to its average:
+
+    P( |f − E f| ≥ t )  ≤  2 · exp( −2t² / Σ cᵢ² )
+
+Example: throw `n` balls into `n` bins and let `f` be the number of empty bins. Moving one ball changes `f` by at most 1, so the bound is `2·exp(−2t²/n)`.
+
+![balls into bins](docs/mcdiarmid/empty_bins.gif)
+
+![simulated tails against the McDiarmid bound](docs/mcdiarmid/tail_vs_bound.png)
+
+More: [docs/mcdiarmid/](docs/mcdiarmid/README.md).
+
+## Efron–Stein in one picture
+
+The variance of `f` is at most half the sum, over inputs, of the mean squared change when that one input is resampled:
+
+    Var f  ≤  ½ · Σᵢ E[ (f − f⁽ⁱ⁾)² ]
+
+It needs only the average effect of each input, not a worst-case bound. For the maximum of `n` uniform numbers, one input can move `f` by almost 1, but resampling rarely changes the maximum, so the Efron–Stein bound is close to the true variance while the McDiarmid bound is far off.
+
+![resampling the maximum](docs/efron_stein/resample_max.gif)
+
+![variance against both bounds](docs/efron_stein/es_vs_mcdiarmid.png)
+
+More: [docs/efron_stein/](docs/efron_stein/README.md).
+
+## About this repository
 
 Mathlib-style, Mathlib-only extraction (the Lean files import nothing but Mathlib) of:
 
