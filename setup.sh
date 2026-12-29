@@ -5,7 +5,9 @@
 P="$(cd "$(dirname "$0")" && pwd)"
 R="${1:-${MATHLIB_PROJECT:-$P}}"
 L="$R/.lake/packages/mathlib/.lake/build/lib/lean"
-[ -d "$L" ] || { echo "no built Mathlib at $L"; exit 1; }
+# `lake exe cache get` run in this project unpacks the oleans into its own .lake/build
+[ -f "$L/Mathlib.olean" ] || L="$R/.lake/build/lib/lean"
+[ -f "$L/Mathlib.olean" ] || { echo "no built Mathlib under $R/.lake (run: lake exe cache get)"; exit 1; }
 mkdir -p "$P/build"
 find "$P/build" -type l -delete
 python3 -I - "$L" "$P/build" <<'PY'
