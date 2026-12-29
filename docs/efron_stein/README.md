@@ -8,7 +8,11 @@ Let `f` depend on independent random inputs `X₁ … Xₙ`. Fix a point, hold e
 
 Here `f⁽ⁱ⁾` is `f` with input `i` redrawn from its own distribution and the others kept. For a plain sum of independent inputs the two sides are equal (variance of a sum is the sum of the variances). In general the right side can only be larger, because the effect of several inputs acting together is counted once for each of them.
 
-Example: two inputs and `f = input 1 × input 2`. The orange line wiggles input 1 alone, the green line input 2 alone. The stacked bar is the running average of the two wiggles, and the blue bar is the true variance of `f`.
+Example: a cargo plane carries 12 pallets at fixed positions, each with a random weight between 1 and 5 tonnes. `f` is the balance point of the load. One pallet's weight is swept from light to heavy while the other 11 stay fixed. A pallet far from the balance point (the nose) moves it a lot; one near the balance point barely moves it. The bars compare the true variance of `f` with the sum of these per-pallet wiggles (ratio about 1.05: the bound is nearly tight because `f` is close to additive).
+
+<p align="center"><img src="es_cargo.gif" alt="wiggling one pallet's weight at a time" width="760"></p>
+
+A second example, two inputs and `f = input 1 × input 2`: the orange line wiggles input 1 alone, the green line input 2 alone. The stacked bar is the running average of the two wiggles, and the blue bar is the true variance of `f`.
 
 <p align="center"><img src="es_wiggle.gif" alt="wiggling one input at a time" width="760"></p>
 
