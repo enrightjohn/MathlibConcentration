@@ -12,7 +12,7 @@ Here `f⁽ⁱ⁾` is `f` with input `i` redrawn from its own distribution and th
 
 Take 60 random points in the square and a near-optimal tour through them. Move one point over the whole square, keeping the other 59 fixed: the tour re-routes, but its length changes by only a percent or two. On the true scale (top curve) nothing moves; the zoomed curve below it shows the wiggle. Efron–Stein adds up this small wiggle over all 60 points to bound the variance of the length, and that is the step used in the BHH proof.
 
-<p align="center"><img src="es_tour_zoom.gif" alt="moving one point changes the tour length only slightly" width="760"></p>
+<p align="center"><img src="es_tour_zoom.gif" alt="moving one point changes the tour length only slightly" width="900"></p>
 
 The tour is a heuristic (best of 16 nearest-neighbour starts, polished by 2-opt and Or-opt), not the exact optimum. The sum of wiggles is about 3.6 times the variance, partly because the heuristic's occasional switches between local optima count as extra wiggle. The two bars are estimates from 120 random layouts. `python3 -I make_tour_zoom.py` regenerates the animation.
 

@@ -11,9 +11,9 @@ If a quantity `f` depends on many independent inputs, and changing any single in
 
 Example: throw `n` balls into `n` bins and let `f` be the number of empty bins. Moving one ball changes `f` by at most 1, so the bound is `2·exp(−2t²/n)`.
 
-![balls into bins](docs/mcdiarmid/empty_bins.gif)
+<p align="center"><img src="docs/mcdiarmid/empty_bins.gif" alt="balls into bins" width="760"></p>
 
-<p align="center"><img src="docs/mcdiarmid/tail_vs_bound.png" alt="simulated tails against the McDiarmid bound" width="540"></p>
+<p align="center"><img src="docs/mcdiarmid/tail_vs_bound.png" alt="simulated tails against the McDiarmid bound" width="480"></p>
 
 More: [docs/mcdiarmid/](docs/mcdiarmid/README.md).
 
@@ -25,7 +25,7 @@ Hold every input but one fixed, and wiggle that one input over its range. The va
 
 Example: 60 random points in a square and a near-optimal tour through them. Move one point over the whole square, keeping the others fixed. The tour re-routes, but its length changes by only a percent or two: nothing moves on the true scale (top curve), and the zoomed curve below shows the wiggle. Efron–Stein adds up this small wiggle over all the points to bound the variance of the tour length.
 
-<p align="center"><img src="docs/efron_stein/es_tour_zoom.gif" alt="moving one point changes the tour length only slightly" width="760"></p>
+<p align="center"><img src="docs/efron_stein/es_tour_zoom.gif" alt="moving one point changes the tour length only slightly" width="900"></p>
 
 For a plain sum of independent inputs the two sides are equal. In general the bound can only be larger, because the inputs' combined effects are counted once per input. McDiarmid's inequality needs a worst-case bound on each input's effect; Efron–Stein only needs this average, so it can be sharper (see [docs/efron_stein/](docs/efron_stein/README.md)).
 

@@ -43,7 +43,7 @@ for s,i in enumerate(segs):
     for k in range(len(d)):
         fig=plt.figure(figsize=(12.5,5.4),dpi=70); gs=fig.add_gridspec(2,3,width_ratios=[1.1,1.3,.7],height_ratios=[1,2.3])
         A=fig.add_subplot(gs[:,0]); T=fig.add_subplot(gs[0,1]); Z=fig.add_subplot(gs[1,1]); C=fig.add_subplot(gs[:,2])
-        Q=P.copy(); Q[i]=path[k]; L,t=d[k]; T_=np.array(t+[0])
+        Q=P.copy(); Q[i]=path[k]; L,t=d[k]; T_=np.array(t+[t[0]])
         A.plot(Q[T_,0],Q[T_,1],"-",color=BLUE,lw=1.8); A.plot(Q[:,0],Q[:,1],"o",color=INK,ms=3)
         A.plot(*[ [p] for p in path[k]],"o",color=WARM,ms=13,zorder=5)
         A.plot([p[0] for p in path[:k+1]],[p[1] for p in path[:k+1]],"-",color=WARM,lw=.6,alpha=.5)

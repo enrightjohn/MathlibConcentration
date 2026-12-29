@@ -12,11 +12,11 @@ Nothing about the distribution of `f` is needed, only the one-input-at-a-time se
 
 Throw `n` balls at random into `n` bins, and let `f` be the number of empty bins. Moving one ball empties at most one bin and fills at most one, so `cᵢ = 1` and the bound is `2·exp(−2t²/n)`. Typical deviations are of order `√n`, while `f` itself is about `n/e`.
 
-![balls into bins](empty_bins.gif)
+<p align="center"><img src="empty_bins.gif" alt="balls into bins" width="760"></p>
 
 The simulated tails lie under the bound for every `n`, and they line up on one curve when `t` is measured in units of `√n`:
 
-<p align="center"><img src="tail_vs_bound.png" alt="tail vs bound" width="540"></p>
+<p align="center"><img src="tail_vs_bound.png" alt="tail vs bound" width="480"></p>
 
 The bound is loose by a constant: the true variance is about `0.10 n`, and the bound corresponds to `0.25 n`.
 
