@@ -23,11 +23,11 @@ Hold every input but one fixed, and wiggle that one input over its range. The va
 
     Var f  ≤  ½ · Σᵢ E[ (f − f⁽ⁱ⁾)² ]        (f⁽ⁱ⁾ is f with input i redrawn)
 
-Example: a cargo plane carries 12 pallets at fixed positions, each with a random weight between 1 and 5 tonnes. `f` is the balance point of the load. In the animation, one pallet's weight is swept from light to heavy while the other 11 stay fixed. A pallet far from the balance point (the nose) moves it a lot; one near the balance point barely moves it. The bars compare the true variance of `f` with the sum of these per-pallet wiggles.
+Example: 60 random points in a square and a near-optimal tour through them. Move one point over the whole square, keeping the others fixed. The tour re-routes, but its length changes by only a percent or two: nothing moves on the true scale (top curve), and the zoomed curve below shows the wiggle. Efron–Stein adds up this small wiggle over all the points to bound the variance of the tour length.
 
-<p align="center"><img src="docs/efron_stein/es_cargo.gif" alt="wiggling one pallet's weight at a time" width="760"></p>
+<p align="center"><img src="docs/efron_stein/es_tour_zoom.gif" alt="moving one point changes the tour length only slightly" width="760"></p>
 
-For a plain sum of independent inputs the two sides are equal. In general the bound can only be larger, because the inputs' combined effects are counted once per input. McDiarmid's inequality needs a worst-case bound on each input's effect; Efron–Stein only needs this average, so it can be much sharper (see [docs/efron_stein/](docs/efron_stein/README.md)).
+For a plain sum of independent inputs the two sides are equal. In general the bound can only be larger, because the inputs' combined effects are counted once per input. McDiarmid's inequality needs a worst-case bound on each input's effect; Efron–Stein only needs this average, so it can be sharper (see [docs/efron_stein/](docs/efron_stein/README.md)).
 
 ## About this repository
 
